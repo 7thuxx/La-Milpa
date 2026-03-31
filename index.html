@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Milpa — Cocina Mexicana de Raíz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700;1,9..144,900&family=Instrument+Serif:ital@0;1&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:          #0d0804;
+            --bg-warm:     #1a0f08;
+            --terracota:   #c94f2b;
+            --cempasuchil: #e8a020;
+            --jade:        #2c6b4f;
+            --crema:       #f2e4cc;
+            --rosa:        #d4417a;
+            --text:        #f2e4cc;
+            --text-dim:    rgba(242,228,204,0.55);
+            --border:      rgba(242,228,204,0.1);
+            --ff-display:  'Fraunces', Georgia, serif;
+            --ff-body:     'Instrument Serif', Georgia, serif;
+            --ff-ui:       'Syne', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--ff-body);
+            font-size: 18px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Grain texture */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            opacity: 0.035;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ─── Papel Picado ─── */
+        .papel-picado {
+            position: relative;
+            display: flex;
+            height: 60px;
+            overflow: hidden;
+            align-items: flex-start;
+        }
+        .papel-picado .cord {
+            position: absolute;
+            top: 6px; left: 0; right: 0;
+            height: 1px;
+            background: rgba(242,228,204,0.25);
+        }
+        .flag {
+            width: 38px;
+            height: 52px;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            flex-shrink: 0;
+            animation: swing 3s ease-in-out infinite;
+            transform-origin: top center;
+        }
+        .flag:nth-child(6n+1) { background: var(--terracota);   animation-delay: 0s; }
+        .flag:nth-child(6n+2) { background: var(--cempasuchil); animation-delay: 0.35s; }
+        .flag:nth-child(6n+3) { background: var(--jade);        animation-delay: 0.7s; }
+        .flag:nth-child(6n+4) { background: var(--rosa);        animation-delay: 1.05s; }
+        .flag:nth-child(6n+5) { background: var(--crema);       animation-delay: 1.4s; }
+        .flag:nth-child(6n+6) { background: var(--terracota);   animation-delay: 1.75s; opacity: 0.6; }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50%       { transform: rotate(5deg); }
+        }
+
+        /* ─── Nav ─── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 500;
+            padding: 1.25rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.4s, backdrop-filter 0.4s;
+        }
+        nav.scrolled {
+            background: rgba(13,8,4,0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-logo {
+            font-family: var(--ff-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--crema);
+            text-decoration: none;
+        }
+        .nav-logo span { color: var(--cempasuchil); }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a {
+            font-family: var(--ff-ui);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px; left: 0;
+            width: 0; height: 1px;
+            background: var(--cempasuchil);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: var(--crema); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            font-family: var(--ff-ui);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--bg);
+            background: var(--cempasuchil);
+            padding: 0.6rem 1.4rem;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .nav-cta:hover { background: var(--crema); transform: translateY(-1px); }
+
+        /* ─── Hero ─── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-deco {
+            position: absolute;
+            right: -5%; top: 50%;
+            transform: translateY(-50%);
+            width: min(55vw, 700px);
+            height: min(55vw, 700px);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201,79,43,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-deco-2 {
+            position: absolute;
+            left: 15%; bottom: -15%;
+            width: 350px; height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(44,107,79,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 3rem 5rem;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-eyebrow {
+            font-family: var(--ff-ui);
+            font-size: 0.72rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--cempasuchil);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: revealUp 0.8s forwards 0.3s;
+        }
+        .hero-title {
+            font-family: var(--ff-display);
+            font-size: clamp(5.5rem, 15vw, 13rem);
+            font-weight: 900;
+            line-height: 0.88;
+            color: var(--crema);
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: revealUp 1s forwards 0.5s;
+        }
+        .hero-title .italic { font-style: italic; color: var(--terracota); }
+        .hero-bottom {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        .hero-tagline {
+            font-family: var(--ff-body);
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 360px;
+            line-height: 1.55;
+            opacity: 0;
+            animation: revealUp 0.8s forwards 0.8s;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            opacity: 0;
+            animation: revealUp 0.8s forwards 1s;
+        }
+        .btn-primary {
+            font-family: var(--ff-ui);
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--bg);
+            background: var(--terracota);
+            padding: 1rem 2.2rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .btn-primary:hover { background: var(--cempasuchil); transform: translateY(-2px); }
+        .btn-ghost {
+            font-family: var(--ff-ui);
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            border: 1px solid var(--border);
+            padding: 1rem 2.2rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: color 0.3s, border-color 0.3s;
+        }
+        .btn-ghost:hover { color: var(--crema); border-color: var(--crema); }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem; left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            animation: revealUp 0.8s forwards 1.5s;
+        }
+        .scroll-indicator span {
+            font-family: var(--ff-ui);
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+        .scroll-line {
+            width: 1px; height: 50px;
+            background: linear-gradient(to bottom, var(--cempasuchil), transparent);
+            animation: scrollLine 1.8s ease-in-out infinite;
+        }
+        @keyframes scrollLine {
+            0%    { transform: scaleY(0); transform-origin: top; }
+            49%   { transform: scaleY(1); transform-origin: top; }
+            50%   { transform: scaleY(1); transform-origin: bottom; }
+            100%  { transform: scaleY(0); transform-origin: bottom; }
+        }
+
+        /* ─── Reveal ─── */
+        @keyframes revealUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.85s ease, transform 0.85s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.15s; }
+        .reveal-delay-2 { transition-delay: 0.3s; }
+
+        /* ─── Section Base ─── */
+        .section-label {
+            font-family: var(--ff-ui);
+            font-size: 0.68rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--cempasuchil);
+            margin-bottom: 1rem;
+        }
+
+        /* ─── Historia ─── */
+        #historia {
+            padding: 9rem 3rem;
+            background: var(--bg-warm);
+        }
+        .historia-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+        .historia-visual { position: relative; }
+        .historia-img {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, #c94f2b 0%, #7a2910 60%, #3d1208 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .historia-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f2e4cc' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .historia-year {
+            position: absolute;
+            top: -2rem; left: -1.5rem;
+            font-family: var(--ff-display);
+            font-size: 9rem;
+            font-weight: 900;
+            color: var(--cempasuchil);
+            opacity: 0.2;
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+        .historia-tag {
+            position: absolute;
+            bottom: 2rem; right: -1.5rem;
+            background: var(--jade);
+            color: var(--crema);
+            font-family: var(--ff-ui);
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 0.8rem 1.4rem;
+            writing-mode: vertical-lr;
+            transform: rotate(180deg);
+        }
+        .historia-text h2 {
+            font-family: var(--ff-display);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 2rem;
+        }
+        .historia-text h2 em { font-style: italic; color: var(--terracota); }
+        .historia-text p {
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        .historia-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border);
+        }
+        .stat-num {
+            display: block;
+            font-family: var(--ff-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--cempasuchil);
+        }
+        .stat-label {
+            font-family: var(--ff-ui);
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        /* ─── Menú ─── */
+        #menu { padding: 9rem 3rem; }
+        .menu-header {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .menu-title {
+            font-family: var(--ff-display);
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1;
+        }
+        .menu-title em { font-style: italic; color: var(--terracota); }
+        .menu-tabs {
+            display: flex;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+        .tab-btn {
+            font-family: var(--ff-ui);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            background: transparent;
+            border: none;
+            border-right: 1px solid var(--border);
+            padding: 0.75rem 1.4rem;
+            cursor: pointer;
+            transition: background 0.25s, color 0.25s;
+        }
+        .tab-btn:last-child { border-right: none; }
+        .tab-btn.active { background: var(--terracota); color: var(--crema); }
+        .tab-btn:hover:not(.active) { background: rgba(242,228,204,0.06); color: var(--crema); }
+        .menu-panels { max-width: 1200px; margin: 0 auto; }
+        .menu-panel {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2px;
+        }
+        .menu-panel.active { display: grid; }
+        .menu-item {
+            background: var(--bg-warm);
+            padding: 2rem;
+            transition: background 0.3s;
+        }
+        .menu-item:hover { background: #221009; }
+        .menu-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+        .menu-item-name {
+            font-family: var(--ff-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .menu-item-price {
+            font-family: var(--ff-ui);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--cempasuchil);
+            white-space: nowrap;
+        }
+        .menu-item-desc {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            line-height: 1.65;
+            font-style: italic;
+        }
+        .badge {
+            display: inline-block;
+            font-family: var(--ff-ui);
+            font-size: 0.58rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.5rem;
+            margin-top: 0.8rem;
+            background: rgba(201,79,43,0.12);
+            color: var(--terracota);
+            border: 1px solid rgba(201,79,43,0.25);
+        }
+        .badge.veg {
+            background: rgba(44,107,79,0.12);
+            color: #5fbc88;
+            border-color: rgba(44,107,79,0.25);
+        }
+
+        /* ─── Galería ─── */
+        #galeria { padding: 9rem 3rem; background: var(--bg-warm); }
+        .galeria-inner { max-width: 1200px; margin: 0 auto; }
+        .galeria-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .galeria-title {
+            font-family: var(--ff-display);
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 900;
+            line-height: 1;
+        }
+        .galeria-title em { font-style: italic; color: var(--jade); }
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: repeat(3, 200px);
+            gap: 4px;
+        }
+        .gal-item { overflow: hidden; position: relative; cursor: pointer; }
+        .gal-item:nth-child(1) { grid-column: 1/6;  grid-row: 1/3; }
+        .gal-item:nth-child(2) { grid-column: 6/9;  grid-row: 1/2; }
+        .gal-item:nth-child(3) { grid-column: 9/13; grid-row: 1/2; }
+        .gal-item:nth-child(4) { grid-column: 6/10; grid-row: 2/3; }
+        .gal-item:nth-child(5) { grid-column: 10/13;grid-row: 2/3; }
+        .gal-item:nth-child(6) { grid-column: 1/5;  grid-row: 3/4; }
+        .gal-item:nth-child(7) { grid-column: 5/9;  grid-row: 3/4; }
+        .gal-item:nth-child(8) { grid-column: 9/13; grid-row: 3/4; }
+        .gal-inner { width: 100%; height: 100%; transition: transform 0.55s ease; }
+        .gal-item:hover .gal-inner { transform: scale(1.06); }
+        .gal-item:nth-child(1) .gal-inner { background: linear-gradient(135deg,#c94f2b,#7a2910); }
+        .gal-item:nth-child(2) .gal-inner { background: linear-gradient(135deg,#e8a020,#9a5f10); }
+        .gal-item:nth-child(3) .gal-inner { background: linear-gradient(135deg,#2c6b4f,#1a3d2d); }
+        .gal-item:nth-child(4) .gal-inner { background: linear-gradient(135deg,#d4417a,#8a1e46); }
+        .gal-item:nth-child(5) .gal-inner { background: linear-gradient(135deg,#c94f2b,#e8a020); }
+        .gal-item:nth-child(6) .gal-inner { background: linear-gradient(135deg,#2c6b4f,#e8a020); }
+        .gal-item:nth-child(7) .gal-inner { background: linear-gradient(135deg,#c94f2b,#d4417a); }
+        .gal-item:nth-child(8) .gal-inner { background: linear-gradient(135deg,#e8a020,#2c6b4f); }
+        .gal-label {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 1rem 1.25rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+            font-family: var(--ff-display);
+            font-size: 0.95rem;
+            font-style: italic;
+            transform: translateY(100%);
+            transition: transform 0.38s ease;
+        }
+        .gal-item:hover .gal-label { transform: translateY(0); }
+
+        /* ─── Reservaciones ─── */
+        #reservaciones { padding: 9rem 3rem; }
+        .reserv-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 6rem;
+            align-items: start;
+        }
+        .reserv-info h2 {
+            font-family: var(--ff-display);
+            font-size: clamp(2.8rem, 5vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1.75rem;
+        }
+        .reserv-info h2 em { font-style: italic; color: var(--terracota); }
+        .reserv-info p {
+            color: var(--text-dim);
+            margin-bottom: 3rem;
+            font-style: italic;
+            font-size: 1.05rem;
+            line-height: 1.75;
+        }
+        .contact-items { display: flex; flex-direction: column; gap: 1.5rem; }
+        .contact-item { display: flex; gap: 1.25rem; align-items: flex-start; }
+        .contact-icon {
+            width: 38px; height: 38px;
+            background: rgba(201,79,43,0.12);
+            border: 1px solid rgba(201,79,43,0.25);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+        .contact-text strong {
+            display: block;
+            font-family: var(--ff-ui);
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--crema);
+            margin-bottom: 0.2rem;
+        }
+        .contact-text span { font-family: var(--ff-ui); font-size: 0.85rem; color: var(--text-dim); }
+        .reserv-form { background: var(--bg-warm); padding: 3rem; }
+        .form-title {
+            font-family: var(--ff-display);
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label {
+            display: block;
+            font-family: var(--ff-ui);
+            font-size: 0.63rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 0.5rem;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            background: rgba(242,228,204,0.05);
+            border: 1px solid var(--border);
+            color: var(--crema);
+            font-family: var(--ff-body);
+            font-size: 1rem;
+            padding: 0.85rem 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+            -webkit-appearance: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: var(--cempasuchil); }
+        .form-group select option { background: #1a0f08; }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-submit {
+            width: 100%;
+            font-family: var(--ff-ui);
+            font-size: 0.78rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--bg);
+            background: var(--terracota);
+            border: none;
+            padding: 1.2rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .form-submit:hover { background: var(--cempasuchil); transform: translateY(-2px); }
+
+        /* ─── Footer ─── */
+        footer {
+            padding: 4rem 3rem 2rem;
+            background: #08040200;
+            border-top: 1px solid var(--border);
+        }
+        .footer-inner { max-width: 1200px; margin: 0 auto; }
+        .footer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .footer-logo {
+            font-family: var(--ff-display);
+            font-size: 2rem;
+            font-weight: 900;
+            font-style: italic;
+        }
+        .footer-logo span { color: var(--cempasuchil); }
+        .footer-social { display: flex; gap: 0.75rem; }
+        .social-link {
+            width: 40px; height: 40px;
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none;
+            color: var(--text-dim);
+            font-family: var(--ff-ui);
+            font-size: 0.68rem;
+            transition: border-color 0.3s, color 0.3s;
+        }
+        .social-link:hover { border-color: var(--cempasuchil); color: var(--cempasuchil); }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-copy, .footer-credits {
+            font-family: var(--ff-ui);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        /* ─── Pambazo Scroll Animation ─── */
+        #pambazo { background: var(--bg); }
+
+        .pambazo-header {
+            text-align: center;
+            padding: 9rem 3rem 4rem;
+        }
+        .pambazo-header h2 {
+            font-family: var(--ff-display);
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            font-weight: 900;
+            line-height: 1;
+            margin: 1rem 0 1.5rem;
+        }
+        .pambazo-header h2 em { font-style: italic; color: var(--terracota); }
+        .pambazo-tagline {
+            font-family: var(--ff-body);
+            font-style: italic;
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+        .pambazo-scroll-hint {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 2rem;
+        }
+        .pambazo-scroll-hint span {
+            font-family: var(--ff-ui);
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--cempasuchil);
+            opacity: 0.7;
+        }
+        .scroll-chevron {
+            width: 18px; height: 18px;
+            border-right: 1px solid var(--cempasuchil);
+            border-bottom: 1px solid var(--cempasuchil);
+            transform: rotate(45deg);
+            animation: chev 1.5s ease-in-out infinite;
+            opacity: 0.5;
+        }
+        @keyframes chev {
+            0%, 100% { transform: rotate(45deg) translateY(-3px); opacity: 0.2; }
+            50%       { transform: rotate(45deg) translateY(3px);  opacity: 0.8; }
+        }
+
+        .pambazo-scroll-track {
+            height: 500vh;
+            position: relative;
+        }
+        .pambazo-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #pambazo-canvas {
+            position: absolute;
+            inset: 0;
+        }
+
+        /* Annotation cards */
+        .p-card {
+            position: absolute;
+            padding: 1.5rem 1.75rem;
+            max-width: 290px;
+            background: rgba(13,8,4,0.82);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(242,228,204,0.12);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.55s ease, transform 0.55s ease;
+            z-index: 10;
+        }
+        .p-card.left  { left: max(2rem, 5vw);  transform: translateX(-22px); }
+        .p-card.right { right: max(2rem, 5vw); transform: translateX(22px);  }
+        .p-card.visible { opacity: 1; transform: translateX(0); }
+        .p-card-num {
+            font-family: var(--ff-ui);
+            font-size: 0.58rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--cempasuchil);
+            margin-bottom: 0.55rem;
+        }
+        .p-card h3 {
+            font-family: var(--ff-display);
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--crema);
+            line-height: 1.1;
+            margin-bottom: 0.45rem;
+        }
+        .p-card p {
+            font-family: var(--ff-body);
+            font-style: italic;
+            font-size: 0.87rem;
+            color: var(--text-dim);
+            line-height: 1.65;
+        }
+        .p-card-detail {
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border);
+            font-family: var(--ff-ui);
+            font-size: 0.6rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--terracota);
+        }
+
+        /* Progress bar */
+        .pambazo-progress-bar {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 1px;
+            background: rgba(242,228,204,0.1);
+            z-index: 10;
+        }
+        #pambazo-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--terracota), var(--cempasuchil));
+            width: 0%;
+            box-shadow: 0 0 10px rgba(232,160,32,0.5);
+        }
+        .pambazo-progress-label {
+            position: absolute;
+            bottom: 0.8rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--ff-ui);
+            font-size: 0.55rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            white-space: nowrap;
+            opacity: 0.6;
+        }
+
+        /* CTA after animation */
+        .pambazo-cta {
+            text-align: center;
+            padding: 5rem 3rem 8rem;
+        }
+        .pambazo-price {
+            font-family: var(--ff-display);
+            font-style: italic;
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+        }
+        .pambazo-price strong { color: var(--cempasuchil); font-style: normal; }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 900px) {
+            nav { padding: 1rem 1.5rem; }
+            .nav-links { display: none; }
+            .hero-content { padding: 0 1.5rem 4rem; }
+            #historia, #menu, #galeria, #reservaciones { padding: 5rem 1.5rem; }
+            .historia-inner { grid-template-columns: 1fr; gap: 3rem; }
+            .historia-year { font-size: 5rem; }
+            .menu-header { flex-direction: column; align-items: flex-start; }
+            .menu-panel { grid-template-columns: 1fr; }
+            .galeria-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+            .gal-item { grid-column: auto !important; grid-row: auto !important; min-height: 180px; }
+            .gal-item:nth-child(1) { grid-column: 1/3 !important; }
+            .reserv-inner { grid-template-columns: 1fr; gap: 3rem; }
+            .reserv-form { padding: 2rem; }
+            .form-row { grid-template-columns: 1fr; }
+            footer { padding: 3rem 1.5rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="#" class="nav-logo">La <span>Milpa</span></a>
+        <ul class="nav-links">
+            <li><a href="#menu">Menú</a></li>
+            <li><a href="#pambazo">Pambazo</a></li>
+            <li><a href="#historia">Historia</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#reservaciones">Reservar</a></li>
+        </ul>
+        <a href="#reservaciones" class="nav-cta">Reservar Mesa</a>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero">
+        <div class="papel-picado" id="papel">
+            <div class="cord"></div>
+        </div>
+        <div class="hero-deco"></div>
+        <div class="hero-deco-2"></div>
+        <div class="hero-content">
+            <p class="hero-eyebrow">Cocina Mexicana de Raíz · Desde 1987</p>
+            <h1 class="hero-title">La<br><span class="italic">Milpa</span></h1>
+            <div class="hero-bottom">
+                <p class="hero-tagline">Donde cada platillo cuenta<br>la historia de nuestra tierra.</p>
+                <div class="hero-actions">
+                    <a href="#reservaciones" class="btn-primary">Reservar Mesa</a>
+                    <a href="#menu" class="btn-ghost">Ver Menú</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Pambazo Scroll Animation -->
+    <section id="pambazo">
+        <div class="pambazo-header reveal">
+            <p class="section-label">Nuestra Estrella</p>
+            <h2>El <em>Pambazo</em></h2>
+            <p class="pambazo-tagline">Desplázate y descubre cada capa de sabor.</p>
+            <div class="pambazo-scroll-hint">
+                <span>Scroll</span>
+                <div class="scroll-chevron"></div>
+            </div>
+        </div>
+
+        <div class="pambazo-scroll-track" id="pambazo-track">
+            <div class="pambazo-sticky">
+                <canvas id="pambazo-canvas"></canvas>
+
+                <!-- Card 01 — Pan bañado en guajillo -->
+                <div class="p-card left" data-show="0.04" data-hide="0.22">
+                    <div class="p-card-num">01 — La Base</div>
+                    <h3>Pan Telera</h3>
+                    <p>Bañado generosamente en salsa de chile guajillo y tostado a la plancha hasta lograr una costra crujiente y aromática.</p>
+                    <div class="p-card-detail">Maíz · Guajillo · Plancha de hierro</div>
+                </div>
+
+                <!-- Card 02 — Papas con chorizo -->
+                <div class="p-card right" data-show="0.25" data-hide="0.45">
+                    <div class="p-card-num">02 — El Alma</div>
+                    <h3>Papas con Chorizo</h3>
+                    <p>Relleno dorado de papas y chorizo artesanal, sazonado con comino, ajo negro y chiles de árbol secos.</p>
+                    <div class="p-card-detail">Chorizo artesanal · Papas cambray · Comino</div>
+                </div>
+
+                <!-- Card 03 — Lechuga y crema -->
+                <div class="p-card left" data-show="0.48" data-hide="0.68">
+                    <div class="p-card-num">03 — La Frescura</div>
+                    <h3>Lechuga &amp; Crema</h3>
+                    <p>Lechuga orejona crujiente, crema ácida de rancho y queso fresco desmoronado. Contraste perfecto al calor del relleno.</p>
+                    <div class="p-card-detail">Lechuga orejona · Crema de rancho · Queso fresco</div>
+                </div>
+
+                <!-- Card 04 — El pambazo completo -->
+                <div class="p-card right" data-show="0.72" data-hide="0.95">
+                    <div class="p-card-num">04 — La Obra Maestra</div>
+                    <h3>El Pambazo</h3>
+                    <p>Un clásico mexicano de raíz popular, elevado con ingredientes de temporada y la técnica de 37 años de La Milpa.</p>
+                    <div class="p-card-detail">$195 · Disponible todo el día</div>
+                </div>
+
+                <!-- Progress -->
+                <div class="pambazo-progress-bar">
+                    <div id="pambazo-progress-fill"></div>
+                </div>
+                <div class="pambazo-progress-label">Descubriendo el pambazo</div>
+            </div>
+        </div>
+
+        <div class="pambazo-cta reveal">
+            <p class="section-label">Listo para ordenar</p>
+            <p class="pambazo-price">El Pambazo La Milpa — <strong>$195 MXN</strong></p>
+            <a href="#reservaciones" class="btn-primary">Reservar y Probar</a>
+        </div>
+    </section>
+
+    <!-- Historia -->
+    <section id="historia">
+        <div class="historia-inner">
+            <div class="historia-visual reveal">
+                <div class="historia-year">87</div>
+                <div class="historia-img"></div>
+                <div class="historia-tag">Oaxaca, México</div>
+            </div>
+            <div class="historia-text reveal reveal-delay-1">
+                <p class="section-label">Nuestra Historia</p>
+                <h2>Una cocina<br>de <em>raíces</em><br>profundas</h2>
+                <p>La Milpa nació en 1987 de las manos de la familia Reyes, con la misión de preservar las recetas ancestrales de Oaxaca. Cada mole, cada tortilla a mano, cada ingrediente carga el peso y la alegría de generaciones.</p>
+                <p>Nuestros chefs viajan cada año a los mercados de Oaxaca, Puebla y Veracruz para traer ingredientes genuinos: chiles anchos, hojas de aguacate, hierba santa, cacao de Tabasco.</p>
+                <div class="historia-stats">
+                    <div>
+                        <span class="stat-num">37</span>
+                        <span class="stat-label">Años de historia</span>
+                    </div>
+                    <div>
+                        <span class="stat-num">120+</span>
+                        <span class="stat-label">Platillos en carta</span>
+                    </div>
+                    <div>
+                        <span class="stat-num">4</span>
+                        <span class="stat-label">Generaciones</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menú -->
+    <section id="menu">
+        <div class="menu-header reveal">
+            <div>
+                <p class="section-label">Lo que ofrecemos</p>
+                <h2 class="menu-title">Nuestro<br><em>Menú</em></h2>
+            </div>
+            <div class="menu-tabs">
+                <button class="tab-btn active" data-tab="entradas">Entradas</button>
+                <button class="tab-btn" data-tab="principales">Platos Fuertes</button>
+                <button class="tab-btn" data-tab="postres">Postres</button>
+                <button class="tab-btn" data-tab="bebidas">Bebidas</button>
+            </div>
+        </div>
+        <div class="menu-panels reveal reveal-delay-1">
+            <!-- Entradas -->
+            <div class="menu-panel active" id="tab-entradas">
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Guacamole de Molcajete</span>
+                        <span class="menu-item-price">$185</span>
+                    </div>
+                    <p class="menu-item-desc">Aguacate Hass, jitomate, cebolla morada, cilantro, chile serrano, limón. Servido con totopos artesanales.</p>
+                    <span class="badge veg">Vegetariano</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Sopa de Lima Yucateca</span>
+                        <span class="menu-item-price">$195</span>
+                    </div>
+                    <p class="menu-item-desc">Caldo de pollo aromático, lima agria, tortilla frita, chile habanero, hierbas frescas. Receta familiar desde 1987.</p>
+                    <span class="badge">Tradicional</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Tostadas de Tinga</span>
+                        <span class="menu-item-price">$210</span>
+                    </div>
+                    <p class="menu-item-desc">Pollo deshebrado en salsa de chipotle y jitomate, crema, queso Oaxaca, aguacate. Tres piezas.</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Tlayuda Oaxaqueña</span>
+                        <span class="menu-item-price">$235</span>
+                    </div>
+                    <p class="menu-item-desc">Tortilla de maíz negro, asiento, frijoles negros, tasajo, quesillo, chapulines. Una obra maestra oaxaqueña.</p>
+                    <span class="badge">Chef's Pick</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Esquites Trufados</span>
+                        <span class="menu-item-price">$175</span>
+                    </div>
+                    <p class="menu-item-desc">Elote tierno salteado, aceite de trufa negra, epazote, chile piquín, queso cotija, crema ácida.</p>
+                    <span class="badge veg">Vegetariano</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Ceviche de Camarón</span>
+                        <span class="menu-item-price">$285</span>
+                    </div>
+                    <p class="menu-item-desc">Camarón del Pacífico, jitomate, pepino, cebolla, cilantro, limón y naranja, chile jalapeño.</p>
+                    <span class="badge">Mar</span>
+                </div>
+            </div>
+            <!-- Platos Fuertes -->
+            <div class="menu-panel" id="tab-principales">
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Mole Negro Oaxaqueño</span>
+                        <span class="menu-item-price">$385</span>
+                    </div>
+                    <p class="menu-item-desc">Pechuga de guajolote bañada en mole negro de 36 ingredientes, cocido durante 8 horas. El orgullo de La Milpa.</p>
+                    <span class="badge">Especialidad</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Cochinita Pibil</span>
+                        <span class="menu-item-price">$320</span>
+                    </div>
+                    <p class="menu-item-desc">Cerdo marinado en achiote y naranja agria, cocido en hoja de plátano. Servido con cebolla morada y habanero.</p>
+                    <span class="badge">Tradicional</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Chiles en Nogada</span>
+                        <span class="menu-item-price">$420</span>
+                    </div>
+                    <p class="menu-item-desc">Chile poblano relleno de picadillo de frutas y carnes, cubierto de nogada, granada y perejil. Ago–Oct.</p>
+                    <span class="badge">Temporada</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Birria de Res Estilo Jalisco</span>
+                        <span class="menu-item-price">$345</span>
+                    </div>
+                    <p class="menu-item-desc">Res marinada en chiles guajillo, ancho y pasilla. Con consomé, cebolla, cilantro y tortillas.</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Huachinango Veracruzana</span>
+                        <span class="menu-item-price">$445</span>
+                    </div>
+                    <p class="menu-item-desc">Filete del Golfo en salsa veracruzana de jitomate, aceitunas, alcaparras, chiles güeros y hierbas aromáticas.</p>
+                    <span class="badge">Mar</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Enchiladas de Mole Poblano</span>
+                        <span class="menu-item-price">$295</span>
+                    </div>
+                    <p class="menu-item-desc">Tortillas rellenas de pollo deshebrado bañadas en mole poblano, ajonjolí, crema y queso fresco.</p>
+                    <span class="badge">Chef's Pick</span>
+                </div>
+            </div>
+            <!-- Postres -->
+            <div class="menu-panel" id="tab-postres">
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Churros con Chocolate</span>
+                        <span class="menu-item-price">$145</span>
+                    </div>
+                    <p class="menu-item-desc">Churros artesanales recién fritos con canela y azúcar. Chocolate caliente de Oaxaca hecho en metate.</p>
+                    <span class="badge veg">Vegetariano</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Pastel de Tres Leches</span>
+                        <span class="menu-item-price">$165</span>
+                    </div>
+                    <p class="menu-item-desc">Bizcocho esponjoso empapado en tres leches. Cubierto de crema chantilly y fresa fresca.</p>
+                    <span class="badge veg">Vegetariano</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Flan Napolitano</span>
+                        <span class="menu-item-price">$125</span>
+                    </div>
+                    <p class="menu-item-desc">Flan cremoso con queso crema, caramelo casero y vainilla de Papantla. Receta de la abuela Esperanza.</p>
+                    <span class="badge">Tradicional</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Helado de Mezcal y Tamarindo</span>
+                        <span class="menu-item-price">$155</span>
+                    </div>
+                    <p class="menu-item-desc">Helado artesanal de mezcal joven con swirl de tamarindo, sal de gusano y chile en polvo. Solo adultos.</p>
+                    <span class="badge">Exclusivo</span>
+                </div>
+            </div>
+            <!-- Bebidas -->
+            <div class="menu-panel" id="tab-bebidas">
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Margarita Clásica</span>
+                        <span class="menu-item-price">$145</span>
+                    </div>
+                    <p class="menu-item-desc">Tequila blanco, triple sec, limón fresco, sal kosher. Perfecta, sin concesiones.</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Mezcal Negroni</span>
+                        <span class="menu-item-price">$185</span>
+                    </div>
+                    <p class="menu-item-desc">Mezcal artesanal, vermouth rosso, Campari, naranja expresada. Un clásico reinterpretado con alma oaxaqueña.</p>
+                    <span class="badge">Exclusivo</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Agua de Jamaica</span>
+                        <span class="menu-item-price">$65</span>
+                    </div>
+                    <p class="menu-item-desc">Flor de Jamaica orgánica, canela, azúcar mascabado. Refrescante y profundamente aromática.</p>
+                    <span class="badge veg">Sin Alcohol</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Tepache de Piña</span>
+                        <span class="menu-item-price">$75</span>
+                    </div>
+                    <p class="menu-item-desc">Bebida fermentada ancestral de piña, piloncillo, canela y clavo. Ligeramente espumosa, baja graduación.</p>
+                    <span class="badge">Tradicional</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Café de Olla</span>
+                        <span class="menu-item-price">$55</span>
+                    </div>
+                    <p class="menu-item-desc">Café de altura de Chiapas, piloncillo y canela en cazuela de barro. El cierre perfecto de cada noche.</p>
+                    <span class="badge veg">Sin Alcohol</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-top">
+                        <span class="menu-item-name">Michelada Artesanal</span>
+                        <span class="menu-item-price">$95</span>
+                    </div>
+                    <p class="menu-item-desc">Cerveza oscura artesanal, clamato, limón, salsa inglesa, Tabasco, sal de chapulín en el vaso.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section id="galeria">
+        <div class="galeria-inner">
+            <div class="galeria-header reveal">
+                <div>
+                    <p class="section-label">La experiencia</p>
+                    <h2 class="galeria-title">Sabores<br>que se <em>ven</em></h2>
+                </div>
+            </div>
+            <div class="galeria-grid reveal reveal-delay-1">
+                <div class="gal-item"><div class="gal-inner"></div><div class="gal-label">Mole Negro — el alma de Oaxaca</div></div>
+                <div class="gal-item"><div class="gal-inner"></div><div class="gal-label">Mercado de ingredientes</div></div>
+                <div class="gal-item"><div class="gal-inner"></div><div class="gal-label">Nuestra cocina abierta</div></div>
+                <div class="gal-item"><div class="gal-inner"></div><div class="gal-label">Chiles en Nogada</div></div>
+                <div class="gal-item"><div class="gal-inner"></div><div class="gal-label">El salón principal</div></div>
+                <div class="gal-item"><div class="gal-inner"></div><div class="gal-label">Tortillas a mano</div></div>
+                <div class="gal-item"><div class="gal-inner"></div><div class="gal-label">Tlayuda Oaxaqueña</div></div>
+                <div class="gal-item"><div class="gal-inner"></div><div class="gal-label">Mezcal seleccionado</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservaciones -->
+    <section id="reservaciones">
+        <div class="reserv-inner">
+            <div class="reserv-info reveal">
+                <p class="section-label">Visítanos</p>
+                <h2>Reserva<br>tu <em>mesa</em></h2>
+                <p>Cada visita a La Milpa es un viaje al corazón de México. Déjanos preparar una experiencia que no olvidarás.</p>
+                <div class="contact-items">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <strong>Dirección</strong>
+                            <span>Av. Álvaro Obregón 215, Col. Roma Norte<br>Ciudad de México, CDMX 06700</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div class="contact-text">
+                            <strong>Horarios</strong>
+                            <span>Lun–Vie: 13:00 – 23:00<br>Sáb–Dom: 11:00 – 23:30</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-text">
+                            <strong>Teléfono</strong>
+                            <span>+52 55 1234 5678</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉</div>
+                        <div class="contact-text">
+                            <strong>Correo</strong>
+                            <span>reservas@lamilpa.mx</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="reserv-form reveal reveal-delay-1">
+                <h3 class="form-title">Hacer una Reservación</h3>
+                <form onsubmit="handleReservation(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" placeholder="María González" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" placeholder="maria@ejemplo.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fecha">Fecha</label>
+                            <input type="date" id="fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hora">Hora</label>
+                            <select id="hora" required>
+                                <option value="">Seleccionar hora</option>
+                                <option>13:00</option><option>14:00</option><option>15:00</option>
+                                <option>16:00</option><option>18:00</option><option>19:00</option>
+                                <option>20:00</option><option>21:00</option><option>22:00</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="personas">Número de personas</label>
+                        <select id="personas" required>
+                            <option value="">Seleccionar</option>
+                            <option>1 persona</option><option>2 personas</option>
+                            <option>3 personas</option><option>4 personas</option>
+                            <option>5–6 personas</option><option>7–10 personas</option>
+                            <option>Más de 10 (evento privado)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="nota">Notas especiales (alergias, celebraciones…)</label>
+                        <textarea id="nota" placeholder="Ej: Cumpleaños, alergia al gluten..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Confirmar Reservación</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-logo">La <span>Milpa</span></div>
+                <div class="footer-social">
+                    <a href="#" class="social-link">IG</a>
+                    <a href="#" class="social-link">FB</a>
+                    <a href="#" class="social-link">TW</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-copy">© 2024 La Milpa. Todos los derechos reservados.</span>
+                <span class="footer-credits">Cocina Mexicana de Raíz · CDMX</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Papel picado — generate flags to fill width
+        const papel = document.getElementById('papel');
+        const count = Math.ceil(window.innerWidth / 38) + 4;
+        for (let i = 0; i < count; i++) {
+            const f = document.createElement('div');
+            f.className = 'flag';
+            papel.appendChild(f);
+        }
+
+        // Nav scroll state
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        }, { passive: true });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Menu tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Reservation form
+        function handleReservation(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.form-submit');
+            const original = btn.textContent;
+            btn.textContent = '¡Reservación Confirmada!';
+            btn.style.background = 'var(--jade)';
+            setTimeout(() => {
+                btn.textContent = original;
+                btn.style.background = '';
+                e.target.reset();
+            }, 3000);
+        }
+
+        // Min date for reservations
+        const dateInput = document.getElementById('fecha');
+        if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+
+        // ─── Pambazo Scroll Animation ───
+        (function() {
+            const track  = document.getElementById('pambazo-track');
+            const canvas = document.getElementById('pambazo-canvas');
+            const ctx    = canvas.getContext('2d');
+            const fill   = document.getElementById('pambazo-progress-fill');
+            const pCards = document.querySelectorAll('.p-card');
+
+            if (!track || !canvas) return;
+
+            let lastProgress = -1;
+
+            // Video must be in the DOM for Chrome to decode frames
+            const vid = document.createElement('video');
+            vid.src = 'pambazo.mp4';
+            vid.preload = 'auto';
+            vid.muted = true;
+            vid.playsInline = true;
+            vid.setAttribute('playsinline', '');
+            vid.style.cssText = 'position:fixed;opacity:0;pointer-events:none;width:1px;height:1px;top:-9999px;left:-9999px';
+            document.body.appendChild(vid);
+
+            // Resize canvas — Retina-aware
+            function resizeCanvas() {
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width  = window.innerWidth  * dpr;
+                canvas.height = window.innerHeight * dpr;
+                canvas.style.width  = window.innerWidth  + 'px';
+                canvas.style.height = window.innerHeight + 'px';
+            }
+            window.addEventListener('resize', resizeCanvas, { passive: true });
+            resizeCanvas();
+
+            // Cover-fit draw — called only from 'seeked' (frame is guaranteed ready)
+            function drawFrame() {
+                try {
+                    const cw = canvas.width, ch = canvas.height;
+                    const vw = vid.videoWidth,  vh = vid.videoHeight;
+                    if (!vw || !vh) return;
+                    const cr = cw / ch, vr = vw / vh;
+                    let sx, sy, sw, sh;
+                    if (cr > vr) { sw = vw; sh = vw / cr; sx = 0;  sy = (vh - sh) / 2; }
+                    else         { sh = vh; sw = vh * cr; sy = 0;  sx = (vw - sw) / 2; }
+                    ctx.drawImage(vid, sx, sy, sw, sh, 0, 0, cw, ch);
+                } catch(e) {}
+            }
+
+            // 'seeked' fires only when the new frame is fully decoded — safe to draw
+            vid.addEventListener('seeked', () => requestAnimationFrame(drawFrame));
+
+            // Draw first frame once data arrives
+            vid.addEventListener('loadeddata', () => { vid.currentTime = 0; });
+
+            vid.load();
+
+            // Scroll → seek
+            function onScroll() {
+                const rect  = track.getBoundingClientRect();
+                const total = track.offsetHeight - window.innerHeight;
+                if (total <= 0 || isNaN(vid.duration)) return;
+                const prog  = Math.max(0, Math.min(1, -rect.top / total));
+
+                fill.style.width = (prog * 100) + '%';
+
+                pCards.forEach(c => {
+                    const show = parseFloat(c.dataset.show);
+                    const hide = parseFloat(c.dataset.hide);
+                    c.classList.toggle('visible', prog >= show && prog < hide);
+                });
+
+                if (Math.abs(prog - lastProgress) > 0.001) {
+                    lastProgress = prog;
+                    vid.currentTime = prog * vid.duration;
+                }
+            }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+        })();
+    </script>
+</body>
+</html>
